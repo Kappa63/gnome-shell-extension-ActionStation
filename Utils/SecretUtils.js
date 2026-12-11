@@ -1,9 +1,11 @@
 import Secret from 'gi://Secret';
 
-const SCHEMA = new Secret.Schema("org.gnome.shell.extensions.action-station", Secret.SchemaFlags.NONE, {
-    id: Secret.SchemaAttributeType.STRING,
-    field: Secret.SchemaAttributeType.STRING,
-});
+function schema() {
+    return new Secret.Schema("org.gnome.shell.extensions.action-station", Secret.SchemaFlags.NONE, {
+        id: Secret.SchemaAttributeType.STRING,
+        field: Secret.SchemaAttributeType.STRING,
+    });
+}
 
 export const SECRET_FIELDS = ["apiKey", "bearerKey", "pass"];
 
@@ -20,7 +22,7 @@ export function secretsFor(authType) {
 export function storeSecret(id, field, value) {
     return new Promise((resolve, reject) => {
         if (!value) {
-            Secret.password_clear(SCHEMA, { id, field }, null, (_, res) => {
+            Secret.password_clear(schema(), { id, field }, null, (_, res) => {
                 try {
                     Secret.password_clear_finish(res);
                     resolve();
@@ -31,7 +33,7 @@ export function storeSecret(id, field, value) {
             return;
         }
 
-        Secret.password_store(SCHEMA, { id, field }, Secret.COLLECTION_DEFAULT, `Action Station (${field})`, value, null, (_, res) => {
+        Secret.password_store(schema(), { id, field }, Secret.COLLECTION_DEFAULT, `Action Station (${field})`, value, null, (_, res) => {
             try {
                 Secret.password_store_finish(res);
                 resolve();
@@ -44,7 +46,7 @@ export function storeSecret(id, field, value) {
 
 export function lookupSecret(id, field) {
     return new Promise((resolve, reject) => {
-        Secret.password_lookup(SCHEMA, { id, field }, null, (_, res) => {
+        Secret.password_lookup(schema(), { id, field }, null, (_, res) => {
             try {
                 resolve(Secret.password_lookup_finish(res) ?? "");
             } catch (e) {
@@ -56,7 +58,7 @@ export function lookupSecret(id, field) {
 
 export function clearSecrets(id) {
     return new Promise((resolve, reject) => {
-        Secret.password_clear(SCHEMA, { id }, null, (_, res) => {
+        Secret.password_clear(schema(), { id }, null, (_, res) => {
             try {
                 Secret.password_clear_finish(res);
                 resolve();

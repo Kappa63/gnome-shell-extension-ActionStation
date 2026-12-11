@@ -126,10 +126,10 @@ const ActionStation = GObject.registerClass({
             this._startToggleTimer();
         });
 
-        this.menu.connect("open-state-changed", (_menu, open) => {
+        this.menu.connectObject("open-state-changed", (_menu, open) => {
             if (open)
                 this._refreshToggles(false);
-        });
+        }, this);
 
         this._buildMenu();
     }
@@ -244,7 +244,7 @@ const ActionStation = GObject.registerClass({
             this._toggleIcons.set(c.id, icon);
         }
 
-        item.connect("activate", () => {
+        item.connectObject("activate", () => {
             (async () => {
                 const inTerminal = ShellUtils.needsTerminal(c.command, c.useTerminal);
                 if (inTerminal)
@@ -265,7 +265,7 @@ const ActionStation = GObject.registerClass({
                     item.reactive = true;
                 this._refreshToggle(c);
             })();
-        });
+        }, this);
 
         return item.actor;
     }
@@ -325,7 +325,7 @@ const ActionStation = GObject.registerClass({
         const item = new PopupMenu.PopupMenuItem(a.label);
         item.actor.insert_child_at_index(this._actionIcon(a, "API", "popup-menu-icon"), 0);
 
-        item.connect("activate", () => {
+        item.connectObject("activate", () => {
             (async () => {
                 this.menu.close();
                 try {
@@ -346,7 +346,7 @@ const ActionStation = GObject.registerClass({
                         Main.notify(_("Error (%s)").format(a.label), e.message);
                 }
             })();
-        });
+        }, this);
 
         return item.actor;
     }
@@ -361,7 +361,7 @@ const ActionStation = GObject.registerClass({
         const item = new PopupMenu.PopupMenuItem(f.label);
         item.actor.insert_child_at_index(this._actionIcon(f, "FILE", "popup-menu-icon"), 0);
 
-        item.connect("activate", () => {
+        item.connectObject("activate", () => {
             (async () => {
                 this.menu.close();
                 const operation = new ShellMountOperation.ShellMountOperation({ get_drive: () => null });
@@ -375,7 +375,7 @@ const ActionStation = GObject.registerClass({
                     operation.close();
                 }
             })();
-        });
+        }, this);
 
         return item.actor;
     }
@@ -384,7 +384,7 @@ const ActionStation = GObject.registerClass({
         const item = new PopupMenu.PopupMenuItem(c.label);
         item.actor.insert_child_at_index(this._actionIcon(c, "CMD", "popup-menu-icon"), 0);
 
-        item.connect("activate", () => {
+        item.connectObject("activate", () => {
             (async () => {
                 this.menu.close();
                 try {
@@ -400,7 +400,7 @@ const ActionStation = GObject.registerClass({
                         Main.notify(_("Error (%s)").format(c.label), e.message);
                 }
             })();
-        });
+        }, this);
 
         return item.actor;
     }
@@ -442,10 +442,10 @@ const ActionStation = GObject.registerClass({
         this._jsonModal?.close();
         const jsonModal = new ModalDialog.ModalDialog({});
         this._jsonModal = jsonModal;
-        jsonModal.connect("destroy", () => {
+        jsonModal.connectObject("destroy", () => {
             if (this._jsonModal === jsonModal)
                 this._jsonModal = null;
-        });
+        }, this);
         let prettyJson;
         try {
             prettyJson = JSON.stringify(JSON.parse(response), null, 2);
@@ -545,7 +545,7 @@ const ActionStation = GObject.registerClass({
             }
         };
 
-        scrollView.connect("captured-event", (_actor, event) => {
+        scrollView.connectObject("captured-event", (_actor, event) => {
             const type = event.type();
             if (type === Clutter.EventType.BUTTON_PRESS) {
                 const target = global.stage.get_event_actor(event);
@@ -557,10 +557,10 @@ const ActionStation = GObject.registerClass({
                 stopAutoScroll();
             }
             return Clutter.EVENT_PROPAGATE;
-        });
-        jsonText.connect("destroy", stopAutoScroll);
+        }, this);
+        jsonText.connectObject("destroy", stopAutoScroll, this);
 
-        jsonModal.connect("key-press-event", (_actor, event) => {
+        jsonModal.connectObject("key-press-event", (_actor, event) => {
             const ctrl = (event.get_state() & Clutter.ModifierType.CONTROL_MASK) !== 0;
             const sym = event.get_key_symbol();
             if (ctrl && (sym === Clutter.KEY_c || sym === Clutter.KEY_C)) {
@@ -571,7 +571,7 @@ const ActionStation = GObject.registerClass({
                 }
             }
             return Clutter.EVENT_PROPAGATE;
-        });
+        }, this);
 
         const messageLayout = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
