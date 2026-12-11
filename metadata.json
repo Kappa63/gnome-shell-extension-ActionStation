@@ -1,13 +1,14 @@
 {
   "name": "Action Station",
-  "description": "A powerful action hub to trigger API requests, mount remote servers, or run local shell commands directly from your top bar. API responses are copied to your clipboard so you can paste them wherever you need.",
+  "description": "Trigger API requests, mount remote servers over SFTP/FTP, and run shell commands from your top bar. Turn commands into toggles with live on/off icons in the top bar, and keep keys and passwords safely in your keyring. API responses (or a chosen field from them) are copied to your clipboard so you can paste them wherever you need.",
   "uuid": "action-station@kappa63.github.com",
   "shell-version": [
     "48",
     "49",
-    "50"
+    "50",
+    "51"
   ],
   "settings-schema": "org.gnome.shell.extensions.action-station",
-  "url": "https://github.com/Kappa63/gnome-shell-extension-ActionStation",
-  "version": 7
+  "gettext-domain": "action-station",
+  "url": "https://github.com/Kappa63/gnome-shell-extension-ActionStation"
 }

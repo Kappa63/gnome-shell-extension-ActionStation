@@ -1,11 +1,12 @@
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 
-export function exportSchema(json) {
-    const baseDir = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD) || GLib.get_home_dir();
-    const fp = GLib.build_filenamev([baseDir, "action-station-GE.json"]);
+export function defaultExportDir() {
+    return GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD) || GLib.get_home_dir();
+}
 
-    const file = Gio.File.new_for_path(fp);
+export function exportSchema(path, json) {
+    const file = Gio.File.new_for_path(path);
 
     try {
         const outStream = file.replace(null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);

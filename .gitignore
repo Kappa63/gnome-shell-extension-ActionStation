@@ -3,3 +3,4 @@ old
 *.old.js
 *.js.old
 CLAUDE.md
+schemas/gschemas.compiled

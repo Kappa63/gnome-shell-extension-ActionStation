@@ -2,13 +2,13 @@
   <schema id="org.gnome.shell.extensions.action-station" path="/org/gnome/shell/extensions/action-station/">
     <key name="apis" type="as">
       <default>[]</default>
-      <summary>API Labels</summary>
-      <description>List of API labels configured by the user</description>
+      <summary>API Actions</summary>
+      <description>List of API actions configured by the user</description>
     </key>
     <key name="file-mgmt" type="as">
       <default>[]</default>
-      <summary>SFTP and FTP for files</summary>
-      <description>List of File Mangers configured by the user</description>
+      <summary>File Transfer Actions</summary>
+      <description>List of file transfer (SFTP/FTP) actions configured by the user</description>
     </key>
     <key name="commands" type="as">
       <default>[]</default>
@@ -17,8 +17,52 @@
     </key>
     <key name="order" type="as">
       <default>[]</default>
-      <summary>Label Order</summary>
-      <description>Custom order for all labels</description>
+      <summary>Action Order</summary>
+      <description>Menu order of all actions</description>
+    </key>
+    <key name="toggle-interval" type="i">
+      <range min="2" max="3600"/>
+      <default>10</default>
+      <summary>Toggle Refresh Interval</summary>
+      <description>Seconds between status checks for toggles shown in the top bar</description>
+    </key>
+    <key name="panel-box" type="s">
+      <choices>
+        <choice value="left"/>
+        <choice value="center"/>
+        <choice value="right"/>
+      </choices>
+      <default>"right"</default>
+      <summary>Top Bar Area</summary>
+      <description>Area of the top bar the indicator is placed in</description>
+    </key>
+    <key name="panel-index" type="i">
+      <range min="0" max="50"/>
+      <default>0</default>
+      <summary>Top Bar Position</summary>
+      <description>Position of the indicator within its top bar area</description>
+    </key>
+    <key name="main-icon" type="s">
+      <default>""</default>
+      <summary>Main Icon</summary>
+      <description>Theme icon name for the top bar button, empty for the Action Station logo</description>
+    </key>
+    <key name="indicators-after" type="b">
+      <default>false</default>
+      <summary>Toggle Icons After Main Icon</summary>
+      <description>Whether toggle icons are placed after the main icon instead of before it</description>
+    </key>
+    <key name="indicator-spacing" type="i">
+      <range min="0" max="32"/>
+      <default>4</default>
+      <summary>Toggle Icon Spacing</summary>
+      <description>Pixels between toggle icons in the top bar</description>
+    </key>
+    <key name="main-icon-spacing" type="i">
+      <range min="0" max="32"/>
+      <default>4</default>
+      <summary>Main Icon Spacing</summary>
+      <description>Pixels between the toggle icons and the main icon</description>
     </key>
   </schema>
 </schemalist>

@@ -11,27 +11,48 @@ function isMounted(file) {
     }
 }
 
-export async function openRemoteInFiles(protocol, user, server) {
+function mount(file, mountOperation) {
+    return new Promise((resolve, reject) => {
+        file.mount_enclosing_volume(
+            Gio.MountMountFlags.NONE,
+            mountOperation ?? Gio.MountOperation.new(),
+            null,
+            (source, result) => {
+                try {
+                    source.mount_enclosing_volume_finish(result);
+                    resolve();
+                } catch (e) {
+                    if (e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.ALREADY_MOUNTED))
+                        resolve();
+                    else
+                        reject(e);
+                }
+            }
+        );
+    });
+}
+
+export async function openRemoteInFiles(protocol, user, server, mountOperation = null, onMounting = null) {
     const sftpDirUri = `${protocol.toLowerCase()}://${user}@${server}`;
     const loc = Gio.File.new_for_uri(sftpDirUri);
-   
-    if (!isMounted(loc)) {
-        await new Promise((resolve, reject) => {
-            loc.mount_enclosing_volume(
-                Gio.MountMountFlags.NONE,
-                Gio.MountOperation.new(),
-                null,
-                (source, result) => {
-                    try {
-                        source.mount_enclosing_volume_finish(result);
-                        resolve();
-                    } catch (e) {
-                        reject(e);
-                    }
-                }
-            );
-        });
-    }
 
-    Gio.AppInfo.launch_default_for_uri(sftpDirUri, null);
+    let mounted = false;
+    try {
+        mounted = isMounted(loc);
+    } catch (e) {
+        mounted = false;
+    }
+    if (!mounted)
+        onMounting?.();
+
+    await mount(loc, mountOperation);
+
+    try {
+        Gio.AppInfo.launch_default_for_uri(sftpDirUri, null);
+    } catch (e) {
+        if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_MOUNTED))
+            throw e;
+        await mount(loc, mountOperation);
+        Gio.AppInfo.launch_default_for_uri(sftpDirUri, null);
+    }
 }

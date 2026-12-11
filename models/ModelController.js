@@ -1,8 +1,7 @@
 export default class ModelController {
-    constructor(settings, key, model) {
+    constructor(settings, key) {
         this._settings = settings;
         this._key = key;
-        this._model = model;
     }
 
     _load() {
@@ -16,12 +15,15 @@ export default class ModelController {
     }
 
     _save(list) {
-        // log(`${this._key} changed`)
         this._settings.set_strv(this._key, list.map(obj => JSON.stringify(obj)));
     }
 
     getAll() {
         return this._load();
+    }
+
+    setAll(list) {
+        this._save(list);
     }
 
     add(obj) {

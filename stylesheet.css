@@ -2,16 +2,52 @@
     max-height: 300px;
 }
 
-.modal-dialog-title {
-    font-weight: bold;
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
 .status-area-box {
     margin-right: 10px;
 }
 
+.json-modal-title {
+    font-weight: bold;
+    font-size: 1.15em;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.json-modal-card {
+    background-color: rgba(127, 127, 127, 0.14);
+    border-radius: 12px;
+    padding: 10px 14px;
+    spacing: 12px;
+    margin-bottom: 12px;
+}
+
+.json-modal-card-icon {
+    icon-size: 16px;
+}
+
+.json-modal-card.warning .json-modal-card-icon {
+    color: #e5a50a;
+}
+
+.json-modal-card-title {
+    font-weight: bold;
+}
+
+.json-modal-card-subtitle {
+    font-size: 0.85em;
+    color: rgba(127, 127, 127, 1);
+}
+
 .json-modal-scroll {
     max-height: 550px;
+    background-color: rgba(127, 127, 127, 0.14);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.json-modal-text {
+    width: 480px;
+    font-family: monospace;
+    -action-station-selection-bg: -st-accent-color;
+    -action-station-selection-fg: -st-accent-fg-color;
 }
